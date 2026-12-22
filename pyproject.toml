@@ -7,7 +7,9 @@ name = "lightrag-parent-child-chunker"
 version = "0.1.0"
 description = "Parent-context-prefixed recursive child chunker plugin for LightRAG"
 requires-python = ">=3.11"
-dependencies = []
+# The plugin imports lightrag.chunker.registry at runtime (register.py) and the
+# tests import lightrag.utils.TiktokenTokenizer; PyPI dist name is lightrag-hku.
+dependencies = ["lightrag-hku>=1.5.8"]
 
 [project.entry-points."lightrag.chunkers"]
 parent_child = "lightrag_parent_child_chunker.register:register"
